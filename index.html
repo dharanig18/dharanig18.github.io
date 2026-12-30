@@ -117,15 +117,15 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         <div class="media-grid">
           <figure class="media-card">
             <video controls preload="metadata" playsinline>
-              <source src="assets/video_1.mp4" type="video/mp4">
+              <source src="video_1.mp4" type="video/mp4">
               Your browser does not support HTML5 video.
             </video>
             <figcaption>RViz occupancy/scan view, <code>tf2_echo</code> frame checks, and <code>/odometry/filtered</code> output verification.</figcaption>
           </figure>
 
           <figure class="media-card">
-            <button class="zoom-btn" type="button" data-zoom-src="assets/ekf-graph.jpg" data-zoom-caption="ROS 2 rqt_graph: /ydlidar_ros2_driver_node, ICLaserOdometry2DNode (/odom_rf2o), /imu_bridge_node, /ekf_filter_node, and /odometry/filtered." aria-label="Expand EKF rqt_graph diagram">
-              <img src="assets/ekf-graph.png" alt="ROS 2 rqt_graph showing LiDAR odometry, IMU bridge, EKF filter node, and filtered odometry topics">
+            <button class="zoom-btn" type="button" data-zoom-src="ekf-graph.jpg" data-zoom-caption="ROS 2 rqt_graph: /ydlidar_ros2_driver_node, ICLaserOdometry2DNode (/odom_rf2o), /imu_bridge_node, /ekf_filter_node, and /odometry/filtered." aria-label="Expand EKF rqt_graph diagram">
+              <img src="ekf-graph.png" alt="ROS 2 rqt_graph showing LiDAR odometry, IMU bridge, EKF filter node, and filtered odometry topics">
             </button>
             <figcaption>ROS 2 <code>rqt_graph</code> linking LiDAR odometry (<code>/odom_rf2o</code>) and IMU into <code>/ekf_filter_node</code>. Click to zoom.</figcaption>
           </figure>
