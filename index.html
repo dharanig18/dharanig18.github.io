@@ -42,6 +42,7 @@ section>h2{font-size:28px;margin-bottom:24px}
 .stack{color:var(--muted);font-size:14.5px;margin-top:6px}
 .project p{margin:0 0 10px;max-width:62ch}
 .project .links a{font-size:15px;margin-right:16px;font-weight:600}
+.project video,.project img{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:6px}
 .job{display:grid;grid-template-columns:1fr 1.6fr;gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
 .job:first-of-type{border-top:0;padding-top:0}
 .job h3{font-size:20px}
@@ -139,7 +140,10 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
       <div>
         <p>Extended Kalman Filter fusing multiple sensors, including LiDAR-based odometry, to estimate the pose of an omnidirectional robot, plus an MPC trajectory tracking controller. Built during my research internship at LIAS.</p>
-        <div class="links"><a href="#">Code</a><a href="#">Demo video</a></div>
+        <video src="ekf-demo.mp4" controls muted playsinline preload="metadata"></video>
+        <img src="ekf-graph.png" alt="ROS 2 graph or plot from the EKF project">
+        <div class="links"><a href="#">Code</a></div>
+        <!-- <div class="links"><a href="#">Code</a><a href="#">Demo video</a></div> -->
       </div>
     </article>
 
