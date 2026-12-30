@@ -55,6 +55,8 @@ section>h2{font-size:28px;margin-bottom:24px}
 .media-card video,.media-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#091016}
 .media-card .zoom-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .media-card figcaption{padding:10px 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.media-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:15px}
+.media-links a{font-weight:600}
 
 dialog.lightbox{width:min(1100px,94vw);max-width:none;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 dialog.lightbox::backdrop{background:rgba(0,0,0,.72)}
@@ -120,15 +122,19 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
               <source src="video_1.mp4" type="video/mp4">
               Your browser does not support HTML5 video.
             </video>
-            <figcaption>RViz occupancy/scan view, <code>tf2_echo</code> frame checks, and <code>/odometry/filtered</code> output verification.</figcaption>
+            <figcaption>RViz2 mapping/scan view, <code>tf2_echo</code> frame checks, and <code>/odometry/filtered</code> output verification.</figcaption>
           </figure>
 
           <figure class="media-card">
-            <button class="zoom-btn" type="button" data-zoom-src="ekf-graph.jpg" data-zoom-caption="ROS 2 rqt_graph: /ydlidar_ros2_driver_node, ICLaserOdometry2DNode (/odom_rf2o), /imu_bridge_node, /ekf_filter_node, and /odometry/filtered." aria-label="Expand EKF rqt_graph diagram">
+            <button class="zoom-btn" type="button" data-zoom-src="ekf-graph.png" data-zoom-caption="ROS 2 rqt_graph: /ydlidar_ros2_driver_node, ICLaserOdometry2DNode (/odom_rf2o), /imu_bridge_node, /ekf_filter_node, and /odometry/filtered." aria-label="Expand EKF rqt_graph diagram">
               <img src="ekf-graph.png" alt="ROS 2 rqt_graph showing LiDAR odometry, IMU bridge, EKF filter node, and filtered odometry topics">
             </button>
             <figcaption>ROS 2 <code>rqt_graph</code> linking LiDAR odometry (<code>/odom_rf2o</code>) and IMU into <code>/ekf_filter_node</code>. Click to zoom.</figcaption>
           </figure>
+        </div>
+
+        <div class="media-links">
+          <a href="Research_Project_Report_V3_01_08_2026.pdf" target="_blank" rel="noopener">Thesis Report (PDF)</a>
         </div>
       </div>
     </article>
@@ -171,7 +177,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
       <div>
         <p>Extended Kalman Filter fusing multiple sensors, including LiDAR-based odometry, to estimate the pose of an omnidirectional robot, plus an MPC trajectory tracking controller. Built during my research internship at LIAS.</p>
-        <div class="links"><a href="#">Code</a><a href="#experience">Demo video</a></div>
+        <div class="links"><a href="#">Code</a><a href="#experience">Demo video</a><a href="Research_Project_Report_V3_01_08_2026.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
       </div>
     </article>
 
