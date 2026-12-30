@@ -8,16 +8,16 @@
 <style>
 :root{
   color-scheme: light dark;
-  --bg:#f6f8fa; --ink:#14202b; --muted:#53626f; --line:#d3dbe2; --accent:#0b6b6b; --accent-ink:#ffffff;
+  --bg:#f6f8fa; --ink:#14202b; --muted:#53626f; --line:#d3dbe2; --accent:#0b6b6b; --accent-ink:#ffffff; --surface:#ffffff;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0e1820; --ink:#e7eef3; --muted:#9fb0bd; --line:#26363f; --accent:#4fc3b8; --accent-ink:#06201d; }
+  :root{ --bg:#0e1820; --ink:#e7eef3; --muted:#9fb0bd; --line:#26363f; --accent:#4fc3b8; --accent-ink:#06201d; --surface:#15222c; }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--accent)}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:960px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.2;margin:0}
 nav{display:flex;gap:20px;justify-content:flex-end;padding:20px 0;font-size:15px}
@@ -42,7 +42,6 @@ section>h2{font-size:28px;margin-bottom:24px}
 .stack{color:var(--muted);font-size:14.5px;margin-top:6px}
 .project p{margin:0 0 10px;max-width:62ch}
 .project .links a{font-size:15px;margin-right:16px;font-weight:600}
-.project video,.project img{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:6px}
 .job{display:grid;grid-template-columns:1fr 1.6fr;gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
 .job:first-of-type{border-top:0;padding-top:0}
 .job h3{font-size:20px}
@@ -50,13 +49,26 @@ section>h2{font-size:28px;margin-bottom:24px}
 .job p{margin:0}
 .job ul{margin:0;padding-left:20px;max-width:62ch}
 .job li{margin-bottom:8px}
+
+.media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.media-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.media-card video,.media-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#091016}
+.media-card .zoom-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.media-card figcaption{padding:10px 12px;font-size:13.5px;color:var(--muted);line-height:1.45}
+
+dialog.lightbox{width:min(1100px,94vw);max-width:none;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+dialog.lightbox::backdrop{background:rgba(0,0,0,.72)}
+dialog.lightbox img{display:block;width:100%;height:auto;border-radius:6px}
+.lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:14px;color:var(--muted)}
+.lightbox-close{padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+
 .skills{display:grid;grid-template-columns:200px 1fr;gap:10px 24px;margin:0}
 .skills dt{font-weight:600}
 .skills dd{margin:0;color:var(--muted)}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 
 @media (max-width:700px){
-  .hero,.project,.job,.skills{grid-template-columns:1fr}
+  .hero,.project,.job,.skills,.media-grid{grid-template-columns:1fr}
   .scan{max-width:240px}
   nav{justify-content:flex-start}
 }
@@ -94,12 +106,31 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         <h3>LIAS Laboratory</h3>
         <div class="when">Research Intern, Robotics and Control Systems<br>Poitiers, France · Mar 2026 – Sep 2026</div>
       </div>
-      <ul>
-        <li>Integrated a 360° LiDAR in ROS2 for real-time obstacle detection and environment perception at 10 Hz.</li>
-        <li>Designed and implemented an Extended Kalman Filter fusing multiple sensors (including LiDAR-based odometry) to estimate the position and orientation of a Mecanum-wheel mobile robot.</li>
-        <li>Developed an MPC-based trajectory tracking controller for an omnidirectional Mecanum-wheel robot, validated in simulation and on the real robot.</li>
-        <li>Built real-time ROS2 ↔ MATLAB/Simulink communication on the main microprocessor for control and validation.</li>
-      </ul>
+      <div>
+        <ul>
+          <li>Integrated a 360° LiDAR in ROS2 for real-time obstacle detection and environment perception at 10 Hz.</li>
+          <li>Designed and implemented an Extended Kalman Filter fusing multiple sensors (including LiDAR-based odometry) to estimate the position and orientation of a Mecanum-wheel mobile robot.</li>
+          <li>Developed an MPC-based trajectory tracking controller for an omnidirectional Mecanum-wheel robot, validated in simulation and on the real robot.</li>
+          <li>Built real-time ROS2 ↔ MATLAB/Simulink communication on the main microprocessor for control and validation.</li>
+        </ul>
+
+        <div class="media-grid">
+          <figure class="media-card">
+            <video controls preload="metadata" playsinline>
+              <source src="assets/video_1.mp4" type="video/mp4">
+              Your browser does not support HTML5 video.
+            </video>
+            <figcaption>RViz occupancy/scan view, <code>tf2_echo</code> frame checks, and <code>/odometry/filtered</code> output verification.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <button class="zoom-btn" type="button" data-zoom-src="assets/ekf-graph.jpg" data-zoom-caption="ROS 2 rqt_graph: /ydlidar_ros2_driver_node, ICLaserOdometry2DNode (/odom_rf2o), /imu_bridge_node, /ekf_filter_node, and /odometry/filtered." aria-label="Expand EKF rqt_graph diagram">
+              <img src="assets/ekf-graph.jpg" alt="ROS 2 rqt_graph showing LiDAR odometry, IMU bridge, EKF filter node, and filtered odometry topics">
+            </button>
+            <figcaption>ROS 2 <code>rqt_graph</code> linking LiDAR odometry (<code>/odom_rf2o</code>) and IMU into <code>/ekf_filter_node</code>. Click to zoom.</figcaption>
+          </figure>
+        </div>
+      </div>
     </article>
 
     <article class="job">
@@ -140,10 +171,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
       <div>
         <p>Extended Kalman Filter fusing multiple sensors, including LiDAR-based odometry, to estimate the pose of an omnidirectional robot, plus an MPC trajectory tracking controller. Built during my research internship at LIAS.</p>
-        <video src="ekf-demo.mp4" controls muted playsinline preload="metadata"></video>
-        <img src="ekf-graph.png" alt="ROS 2 graph or plot from the EKF project">
-        <div class="links"><a href="#">Code</a></div>
-        <!-- <div class="links"><a href="#">Code</a><a href="#">Demo video</a></div> -->
+        <div class="links"><a href="#">Code</a><a href="#experience">Demo video</a></div>
       </div>
     </article>
 
@@ -234,7 +262,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         <h3>Grenoble INP – Ense3, Université Grenoble Alpes</h3>
         <div class="when">Grenoble, France · 2025 – 2026</div>
       </div>
-      <p>M.Sc. Mobile, Autonomous &amp; Robotic Systems<br>CGPA: 15/20</p>
+      <p>M.Sc. Mobile, Autonomous & Robotic Systems<br>CGPA: 15/20</p>
     </article>
 
     <article class="job">
@@ -250,7 +278,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
         <h3>PSG College of Technology</h3>
         <div class="when">Coimbatore, India · 2017 – 2021</div>
       </div>
-      <p>B.E. Robotics &amp; Automation Engineering<br>CGPA: 8.11/10</p>
+      <p>B.E. Robotics & Automation Engineering<br>CGPA: 8.11/10</p>
     </article>
   </section>
 
@@ -264,9 +292,39 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
   </footer>
 </div>
 
+<dialog class="lightbox" id="graph-lightbox" aria-label="Expanded EKF rqt_graph">
+  <div class="lightbox-bar">
+    <span id="lightbox-caption"></span>
+    <button class="lightbox-close" type="button" id="lightbox-close">Close</button>
+  </div>
+  <img id="lightbox-img" alt="">
+</dialog>
+
 <script>
   // Hide project links that haven't been filled in yet
   document.querySelectorAll('a[href="#"]').forEach(function(a){ a.hidden = true; });
+
+  // Lightbox for dense rqt_graph diagram
+  (function(){
+    var dlg = document.getElementById('graph-lightbox');
+    var img = document.getElementById('lightbox-img');
+    var cap = document.getElementById('lightbox-caption');
+    var closeBtn = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('[data-zoom-src]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        img.src = btn.getAttribute('data-zoom-src');
+        img.alt = btn.querySelector('img').alt;
+        cap.textContent = btn.getAttribute('data-zoom-caption') || '';
+        dlg.showModal();
+      });
+    });
+
+    closeBtn.addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(e){
+      if (e.target === dlg) dlg.close();
+    });
+  })();
 </script>
 </body>
 </html>
