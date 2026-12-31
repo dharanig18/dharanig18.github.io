@@ -42,6 +42,9 @@ section>h2{font-size:28px;margin-bottom:24px}
 .project h3{font-size:20px}
 .stack{color:var(--muted);font-size:14.5px;margin-top:6px}
 .project p{margin:0 0 10px;max-width:62ch}
+.project ul{margin:0 0 10px;padding-left:18px;max-width:62ch}
+.project li{margin-bottom:5px;font-size:15.5px}
+.project-meta{font-size:14.5px;color:var(--muted);margin:0 0 8px}  
 .project .links a{font-size:15px;margin-right:16px;font-weight:600}
 .job{display:grid;grid-template-columns:1fr 1.6fr;gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
 .job:first-of-type{border-top:0;padding-top:0}
@@ -205,6 +208,22 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       </div>
       <div>
         <p>Extended Kalman Filter fusing multiple sensors, including LiDAR-based odometry, to estimate the pose of an omnidirectional robot, plus an MPC trajectory tracking controller. Built during my research internship at LIAS.</p>
+        <div class="links"><a href="#">Code</a><a href="#experience">Demo video</a><a href="Research_Project_Report_V3_01_08_2026.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>EKF and MPC for a Mecanum robot</h3>
+        <div class="stack">ROS 2 Humble, YDLIDAR X4PRO, rf2o, robot_localization, slam_toolbox, MATLAB/Simulink</div>
+      </div>
+      <div>
+        <p>Closed-loop perception, state estimation, and constrained control pipeline built on a 4-wheel Mecanum platform at LIAS Laboratory while preserving the existing actuation layer.</p>
+        <ul class="project-points">
+          <li><strong>Perception & TF:</strong> Integrated a 360° YDLIDAR X4PRO in ROS 2 Humble with a URDF frame tree (<code>map → odom → base_footprint → base_link → {laser_frame, imu_link}</code>) and Best-Effort QoS emergency stop (< 0.5 m).</li>
+          <li><strong>Sensor fusion & SLAM:</strong> Fused <code>/odom_rf2o</code> virtual LiDAR odometry (position/yaw) and serial IMU yaw rate in <code>ekf_node</code> (6-state planar vector) to publish <code>/odometry/filtered</code>, paired with online async <code>slam_toolbox</code>.</li>
+          <li><strong>Control & bridge:</strong> Linearized and discretized the 4-Mecanum dynamic model (<em>T<sub>s</sub></em> = 10 ms) for incremental QP-based MPC (±50 N·m torque bounds), bridged with Simulink over ROS 2 and verified in simulation and stationary bench tests.</li>
+        </ul>
         <div class="links"><a href="#">Code</a><a href="#experience">Demo video</a><a href="Research_Project_Report_V3_01_08_2026.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
       </div>
     </article>
