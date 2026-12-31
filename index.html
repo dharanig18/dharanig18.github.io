@@ -201,13 +201,19 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
     <!-- To add a project: copy one block below. Replace href="#" with your repo link.
          Links that still say href="#" are hidden automatically. -->
 
-    <article class="project">
+   <article class="project">
       <div>
         <h3>EKF and MPC for a Mecanum robot</h3>
-        <div class="stack">ROS2, LiDAR odometry, MATLAB/Simulink</div>
+        <div class="stack">ROS 2 Humble, C++, YDLIDAR X4PRO, rf2o, robot_localization, slam_toolbox, MATLAB/Simulink</div>
       </div>
       <div>
-        <p>Extended Kalman Filter fusing multiple sensors, including LiDAR-based odometry, to estimate the pose of an omnidirectional robot, plus an MPC trajectory tracking controller. Built during my research internship at LIAS.</p>
+        <p>Hardware–software integration, state estimation, and constrained control pipeline on a 4-wheel Mecanum mobile robot at LIAS Laboratory, preserving the existing actuation layer.</p>
+        <ul class="project-points">
+          <li><strong>Hardware–software & URDF:</strong> Integrated a 360° YDLIDAR X4PRO and serial IMU in ROS 2 Humble, constructing a URDF from physical robot measurements so <code>tf2</code> frames (<code>map → odom → base_footprint → base_link → {laser_frame, imu_link}</code>) and RViz2 overlays stayed aligned.</li>
+          <li><strong>C++ safety stop:</strong> Implemented a C++ obstacle-avoidance emergency stop (< 0.5 m threshold) using Best-Effort QoS for low-latency sensor streams.</li>
+          <li><strong>Sensor fusion & SLAM:</strong> Fused <code>/odom_rf2o</code> LiDAR odometry and IMU yaw rate in <code>ekf_node</code> (6-state planar vector) to publish <code>/odometry/filtered</code>, paired with online async <code>slam_toolbox</code>.</li>
+          <li><strong>Control & hardware validation:</strong> Linearized and discretized the 4-Mecanum dynamic model (<em>T<sub>s</sub></em> = 10 ms) for incremental QP-based MPC (±50 N·m torque bounds), bridged with Simulink over ROS 2, and validated in simulation and on the real 4-wheel Mecanum hardware.</li>
+        </ul>
         <div class="links"><a href="#">Code</a><a href="#experience">Demo video</a><a href="Research_Project_Report_V3_01_08_2026.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
       </div>
     </article>
@@ -220,9 +226,9 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       <div>
         <p>Closed-loop perception, state estimation, and constrained control pipeline built on a 4-wheel Mecanum platform at LIAS Laboratory while preserving the existing actuation layer.</p>
         <ul class="project-points">
-          <li><strong>Perception & TF:</strong> Integrated a 360° YDLIDAR X4PRO in ROS 2 Humble with a URDF frame tree (<code>map → odom → base_footprint → base_link → {laser_frame, imu_link}</code>) and Best-Effort QoS emergency stop (< 0.5 m).</li>
+          <li><strong>Perception & TF:</strong> Integrated a 360° YDLIDAR X4PRO in ROS 2 Humble with a URDF frame tree (<code>map → odom → base_footprint → base_link → {laser_frame, imu_link}</code>) and Best-Effort QoS emergency stop (< 0.5 m) for obstacle avoidance.</li>
           <li><strong>Sensor fusion & SLAM:</strong> Fused <code>/odom_rf2o</code> virtual LiDAR odometry (position/yaw) and serial IMU yaw rate in <code>ekf_node</code> (6-state planar vector) to publish <code>/odometry/filtered</code>, paired with online async <code>slam_toolbox</code>.</li>
-          <li><strong>Control & bridge:</strong> Linearized and discretized the 4-Mecanum dynamic model (<em>T<sub>s</sub></em> = 10 ms) for incremental QP-based MPC (±50 N·m torque bounds), bridged with Simulink over ROS 2 and verified in simulation and stationary bench tests.</li>
+          <li><strong>Control & bridge:</strong> Linearized and discretized the 4-Mecanum dynamic model (<em>T<sub>s</sub></em> = 10 ms) for incremental QP-based MPC (±50 N·m torque bounds), bridged with Simulink over ROS 2 and verified in simulation and stationary bench tests in real hardware.</li>
         </ul>
         <div class="links"><a href="#">Code</a><a href="#experience">Demo video</a><a href="Research_Project_Report_V3_01_08_2026.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
       </div>
